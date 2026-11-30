@@ -1,0 +1,5 @@
+.env
+*.csv
+debug_pages/
+debug_*.txt
+__pycache__/
