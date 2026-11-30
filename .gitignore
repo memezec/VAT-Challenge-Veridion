@@ -1,5 +1,7 @@
 .env
 *.csv
+!sample.csv
 debug_pages/
 debug_*.txt
+unknown_test.txt
 __pycache__/
