@@ -1,4 +1,4 @@
-# VAT Identifier Discovery Challange Notes
+# VAT Identifier Discovery Challenge Notes
 
 First idea: Brute force checker, maybe the obvious solution 
 
@@ -377,7 +377,6 @@ Electronic Commerce Regulations 2002
 - Google Chrome (for the Selenium checker)
 - Packages: `pip install pandas requests beautifulsoup4 selenium python-stdnum`
 - Environment variable `DIFFBOT_TOKEN` (Diffbot API token)
-- Companies House Free Company Data Product CSV (see Sources). It is about 2.6 GB, so it is not in the repo.
 - The full Companies House CSV (~2.6 GB) is only needed to draw a new sample. To reproduce the results, sample.csv is enough.
 ### Pipeline
 
@@ -387,10 +386,11 @@ Electronic Commerce Regulations 2002
    ```
    This overwrites `sample.csv`, and a different Companies House snapshot gives a different sample.
 
-2. **Find websites and VAT numbers.** One Diffbot search per company. Saves `sites_1000b.csv` and `found_vrns_sites_1000.csv`.
+2. **Find websites and VAT numbers.** One Diffbot search per company. Saves `sites_1000b.csv` and `found_vrns_sites_1000b.csv`.
    ```
-   python find_site_vat.py --sample sample.csv --shuffle --tag 1000
+   python find_site_vat.py --sample sample.csv --shuffle --tag 1000b
    ```
+   The HMRC checks and matches in steps 3 and 4 use the numbers from my first run (`found_vrns_sites_1000.csv`). A rerun gives almost the same numbers (31 of 32).
 
 3. **Check the numbers on the HMRC web checker.** HMRC stops answering after about 25-30 lookups per session, so run this in batches and merge the output files into `checked_1000.csv`.
    ```
