@@ -387,7 +387,7 @@ Electronic Commerce Regulations 2002
    ```
    This overwrites `sample.csv`, and a different Companies House snapshot gives a different sample.
 
-2. **Find websites and VAT numbers.** One Diffbot search per company. Saves `sites_1000.csv` and `found_vrns_sites_1000.csv`.
+2. **Find websites and VAT numbers.** One Diffbot search per company. Saves `sites_1000b.csv` and `found_vrns_sites_1000.csv`.
    ```
    python find_site_vat.py --sample sample.csv --shuffle --tag 1000
    ```
@@ -408,7 +408,7 @@ Electronic Commerce Regulations 2002
 
 ### Output files
 - `sample.csv`: the sampled companies
-- `sites_1000.csv`: website candidates per company
+- `sites_1000b.csv`: website candidates per company
 - `found_vrns_sites_1000.csv`: VAT numbers found on websites
 - `checked_1000.csv`: HMRC results
 - `matches_1000.csv`: final verdict per company
